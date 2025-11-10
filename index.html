@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You ❤️</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts: Pacifico (for cute text) and Inter (for buttons) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Load Canvas-Confetti (for the celebration!) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Apply our custom fonts */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Stops scrolling */
+        }
+
+        .font-kuchu {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* The animated gradient background */
+        #animated-bg {
+            background: linear-gradient(45deg, #fbc2eb, #a6c1ee, #fbd786, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* The floating card animation */
+        #card {
+            animation: float 6s ease-in-out infinite;
+            /* The "frosted glass" effect */
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px); /* Safari support */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* The glowing "Yes" button */
+        @keyframes glowing {
+            0% { box-shadow: 0 0 5px #10b981, 0 0 10px #10b981; }
+            50% { box-shadow: 0 0 20px #10b981, 0 0 30px #10b981; }
+            100% { box-shadow: 0 0 5px #10b981, 0 0 10px #10b981; }
+        }
+
+        .glow-yes-btn {
+            animation: glowing 2s infinite ease-in-out;
+        }
+
+        /* Smooth transition for the "No" button */
+        #no-btn {
+            transition: left 0.3s ease-in-out, top 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="w-full h-screen">
+
+    <!-- The animated background layer -->
+    <div id="animated-bg"></div>
+
+    <!-- The main content layer, centered and on top -->
+    <main class="relative z-10 flex items-center justify-center w-full h-full p-4">
+
+        <!-- The "Glass" Card -->
+        <div id="card" classclass="p-6 sm:p-8 rounded-3xl shadow-2xl text-center max-w-md w-full overflow-hidden">
+
+            <!-- Content 1: The Apology -->
+            <div id="main-content">
+                <!-- NEW, MORE STABLE GIF LINK -->
+                <img 
+                    src="https://media.tenor.com/E-p1i0-TfOsAAAAC/sorry-cute.gif" 
+                    alt="Cute pleading gif" 
+                    class="mx-auto rounded-xl mb-4 w-48 h-48 object-cover"
+                >
+                <h1 class="font-kuchu text-4xl text-gray-800 mb-4">My Dearest Kuchu Puchu 🥺❤️</h1>
+                <p class="text-gray-700 text-lg mb-2">
+                    I'm sooper-dooper sorry! 😭
+                </p>
+                <p class="text-gray-700 text-lg mb-8">
+                    Will you please... forgive your silly-billy?
+                </p>
+
+                <div class="flex justify-center gap-4">
+                    <!-- The "Yes" button -->
+                    <button 
+                        id="yes-btn" 
+                        class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition-all shadow-lg glow-yes-btn"
+                    >
+                        Yes, I forgive you
+                    </button>
+                    
+                    <!-- The "No" button -->
+                    <button 
+                        id="no-btn" 
+                        class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition-all shadow-lg"
+                    >
+                        No
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content 2: The Success Message (Hidden) -->
+            <div id="success-message" class="hidden">
+                <!-- NEW, MORE STABLE GIF LINK -->
+                <img 
+                    src="https://media.tenor.com/2A2-O2N-M9kAAAAC/happy-dance.gif" 
+                    alt="Happy dancing gif" 
+                    class="mx-auto rounded-xl mb-4 w-48 h-48 object-cover"
+                >
+                <h1 class="font-kuchu text-4xl text-green-700 mb-4">YAY! Maan Gyi!! 🥰🎉</h1>
+                <p class="text-gray-700 text-lg">
+                    You're the best. Kisses! ❤️
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const card = document.getElementById('card');
+        const mainContent = document.getElementById('main-content');
+        const successMessage = document.getElementById('success-message');
+        const confettiScript = window.confetti; // Get the confetti function
+
+        // --- Confetti Function ---
+        function party() {
+            if (!confettiScript) return; // Don't run if confetti failed to load
+            
+            // A big burst!
+            confettiScript({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            
+            // Side bursts
+            setTimeout(() => {
+                confettiScript({ particleCount: 70, spread: 90, origin: { x: 0.2, y: 0.5 }, angle: 45 });
+            }, 100);
+            setTimeout(() => {
+                confettiScript({ particleCount: 70, spread: 90, origin: { x: 0.8, y: 0.5 }, angle: 135 });
+            }, 200);
+        }
+
+        // --- "Yes" Button Click ---
+        yesBtn.addEventListener('click', () => {
+            mainContent.style.display = 'none';
+            successMessage.classList.remove('hidden');
+            
+            // Make it rain confetti!
+            party();
+            setInterval(party, 3000); // Keep the party going
+        });
+
+        // --- "No" Button Logic ---
+        function moveButton() {
+            const cardRect = card.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            const maxLeft = cardRect.width - btnRect.width - 10; // 10px buffer
+            const maxTop = cardRect.height - btnRect.height - 10; // 10px buffer
+
+            let randomLeft = Math.max(0, Math.random() * maxLeft);
+            let randomTop = Math.max(0, Math.random() * maxTop);
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomLeft + 'px';
+            noBtn.style.top = randomTop + 'px';
+        }
+
+        // Add listeners to the "No" button
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Stop the click
+            moveButton(); // Just move it
+        });
+
+    </script>
+
+</body>
+</html>
+
